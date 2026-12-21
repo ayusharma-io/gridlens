@@ -73,6 +73,12 @@ IEEE 519 reports distortion limits and therefore do not show an RMS voltage band
 > Engineering guidance only. Compliance claims must be verified against the
 > official standard text and edition, applicable system scope, and certified instruments.
 
+## Measurement benchmarks
+
+The [voltage benchmarks](docs/voltage-benchmarks.md) check synthetic 50 Hz
+and 60 Hz recordings, short windows and IEEE 519 voltage distortion boundaries.
+They validate the calculations and do not certify a meter or an installation.
+
 ## Roadmap
 
 - [x] Synthetic waveform generator

@@ -6,7 +6,7 @@ from collections.abc import Iterable
 import numpy as np
 import pandas as pd
 
-from .base import Check, ComplianceResult
+from .base import Check, ComplianceResult, _at_or_below
 
 # EN 50160 voltage harmonic limits (%). Values require verification against
 # the official standard text and edition used by the operator.
@@ -23,12 +23,6 @@ EN50160_VOLTAGE_TOLERANCE = (-0.10, 0.10)
 
 def _fraction_within(values: np.ndarray, low: float, high: float) -> float:
     return float(np.mean((values >= low) & (values <= high)))
-
-
-def _at_or_below(value: float, limit: float) -> bool:
-    return value <= limit or bool(
-        np.isclose(value, limit, rtol=1e-12, atol=1e-12)
-    )
 
 
 def _interval_duration(intervals: pd.DataFrame) -> float:

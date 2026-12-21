@@ -4,7 +4,7 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-from .base import Check, ComplianceResult
+from .base import Check, ComplianceResult, _at_or_below
 
 # IEEE 519-2014/2022 voltage distortion planning limits.
 # verify against the official standard text and edition.
@@ -45,7 +45,7 @@ def check_ieee519_voltage(
             limits["thd"],
             round(thd_95, 3),
             "%",
-            thd_95 <= limits["thd"],
+            _at_or_below(thd_95, limits["thd"]),
             "indicative only: interval assessment basis should be verified",
         )
     ]
@@ -64,7 +64,7 @@ def check_ieee519_voltage(
                 limits["individual"],
                 round(value_95, 3),
                 "%",
-                value_95 <= limits["individual"],
+                _at_or_below(value_95, limits["individual"]),
                 "indicative only: interval assessment basis should be verified",
             )
         )

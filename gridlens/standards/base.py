@@ -4,7 +4,15 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any
 
+import numpy as np
 import pandas as pd
+
+
+def _at_or_below(value: float, limit: float) -> bool:
+    """Compare unrounded measurements while allowing for FFT roundoff."""
+    return value <= limit or bool(
+        np.isclose(value, limit, rtol=1e-12, atol=1e-12)
+    )
 
 
 @dataclass
