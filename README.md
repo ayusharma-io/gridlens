@@ -52,6 +52,24 @@ from gridlens.loaders import load_csv
 wave = load_csv("capture.csv", voltage_col="v", current_col="i", fs=10_000)
 ```
 
+## Three-phase voltage unbalance
+
+Use the NEMA metric with line-to-line RMS magnitudes. Use the voltage
+unbalance factor (VUF) with fundamental phasors in ABC order when phase
+angles are available. Both functions return ratios.
+
+```python
+import cmath
+import math
+
+from gridlens.metrics import voltage_unbalance_nema, voltage_unbalance_vuf
+
+print(f"{voltage_unbalance_nema(405, 380, 415):.2%}")  # 5.00%
+
+a = cmath.exp(2j * math.pi / 3)
+print(f"{voltage_unbalance_vuf(230, 230 * a**2, 230 * a):.2%}")  # 0.00%
+```
+
 ## Analyze a file
 
 ```bash
